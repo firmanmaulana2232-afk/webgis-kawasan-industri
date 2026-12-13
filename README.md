@@ -1,40 +1,70 @@
 # WebGIS Kawasan Industri Indonesia
 
-Web map interaktif (Leaflet 1.9.4) untuk UAS Sistem Informasi Geografis.
+Peta digital interaktif sebaran dan aksesibilitas kawasan industri Indonesia
+(fokus klaster Karawang–Bekasi) untuk UAS Workshop Sistem Informasi Geografis,
+Politeknik Elektronika Negeri Surabaya.
 
-**URL web map:** https://firmanmaulana2232-afk.github.io/webgis-kawasan-industri/ (aktif setelah GitHub Pages dinyalakan)
+- **Penyusun:** Firman Maulana Asshiddiq (NRP 3125600030)
+- **Web map:** <https://firmanmaulana2232-afk.github.io/webgis-kawasan-industri/>
+- **Repositori:** <https://github.com/firmanmaulana2232-afk/webgis-kawasan-industri>
 
 ## Fitur
-- 3 basemap (OSM, CARTO terang, citra satelit Esri)
-- Layer yang bisa di-toggle: Kawasan Industri, Zona Buffer, Batas Provinsi, Rute/Jalan, Buffer QGIS
-- Popup atribut tiap kawasan (atribut hasil join otomatis ikut tampil)
-- Pencarian kawasan, legenda, scale bar, zoom/pan
-- Slider radius buffer, responsif untuk mobile
+
+- 3 pilihan peta dasar: OpenStreetMap, CARTO (terang), dan citra satelit Esri.
+- Layer yang dapat di-toggle: Kawasan Industri (30 titik), Zona Buffer, Batas
+  Provinsi (34 provinsi), Rute/Jalan hasil analisis, Buffer 10 km (dissolved),
+  dan Digitasi KIIC (batas kawasan, akses jalan, gerbang).
+- Popup atribut tiap kawasan, termasuk atribut hasil *attribute join* dan
+  *spatial join* (luas lahan, tahun beroperasi, jumlah tenant, pengelola,
+  provinsi, status koordinat).
+- Pencarian nama kawasan dengan animasi `flyTo` ke lokasi.
+- Slider radius zona buffer (1–50 km) yang dihitung langsung di browser.
+- Legenda dinamis, skala metrik, kontrol zoom/pan, dan desain responsif
+  (panel geser pada layar mobile).
 
 ## Struktur
-```
-index.html
-css/style.css
-js/app.js
-data/kawasan_industri.geojson   (titik, EPSG:4326)
-data/batas_provinsi.geojson     (tambahkan dari QGIS)
-data/rute.geojson               (tambahkan: hasil shortest path)
-data/buffer_qgis.geojson        (tambahkan: hasil buffer QGIS)
-```
-Ekspor dari QGIS: klik kanan layer > Export > Save Features As > GeoJSON, CRS **EPSG:4326**.
-Layer yang file-nya belum ada otomatis dilewati.
 
-## Menjalankan lokal
-Browser memblokir `fetch` dari file lokal, jadi pakai server:
+```
+index.html                 # kerangka halaman + panel kontrol
+css/style.css              # tata letak dan gaya responsif
+js/app.js                  # inisialisasi Leaflet, layer, popup, pencarian
+data/kawasan_industri.geojson   # 30 titik kawasan (EPSG:4326, hasil join)
+data/batas_provinsi.geojson     # 34 batas provinsi (geoBoundaries)
+data/rute.geojson               # shortest path ke Pelabuhan Tanjung Priok
+data/buffer_qgis.geojson        # buffer 10 km hasil dissolve (QGIS)
+data/digitasi_kiic.geojson      # digitasi KIIC: poligon, garis, titik
+.nojekyll                  # agar GitHub Pages tidak memproses Jekyll
+```
+
+## Menjalankan secara lokal
+
+Browser memblokir `fetch` untuk berkas lokal, jadi jalankan lewat server statis:
+
 ```
 python -m http.server 8000
 ```
-lalu buka http://localhost:8000
 
-## Deploy GitHub Pages
-1. Buat repo publik, upload seluruh isi folder ini.
-2. Settings > Pages > Source: branch `main`, folder `/ (root)`.
-3. Tunggu 1-2 menit, salin URL ke bagian atas README ini.
+lalu buka <http://localhost:8000>.
+
+## Publikasi (GitHub Pages)
+
+Repo ini disajikan sebagai *project page* dari branch `main` (folder root).
+Setelah ada perubahan:
+
+```
+git add .
+git commit -m "Update WebGIS"
+git push
+```
+
+GitHub Pages akan memperbarui situs dalam 1–2 menit.
 
 ## Sumber data
-Matriks Informasi Profiling Kawasan Industri (diolah, lihat Metadata). Basemap: OpenStreetMap, CARTO, Esri.
+
+- Matriks Informasi Profiling Kawasan Industri (diolah dan diverifikasi ulang).
+- Batas provinsi: geoBoundaries IDN ADM1 (CC BY 4.0).
+- Jaringan jalan dan Pelabuhan Tanjung Priok: OpenStreetMap (ODbL).
+- Peta dasar: OpenStreetMap, CARTO, dan Esri World Imagery.
+
+Posisi titik kawasan bersifat indikatif (centroid) untuk keperluan analisis
+akademik, bukan acuan batas kadastral resmi.
