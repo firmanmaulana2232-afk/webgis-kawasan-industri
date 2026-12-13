@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>WebGIS Kawasan Industri Indonesia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button id="toggle" aria-label="Buka/tutup panel">☰</button>
+
+  <aside id="panel">
+    <h1>Kawasan Industri Indonesia</h1>
+    <p class="sub">UAS Workshop Sistem Informasi Geografis<br><strong>Firman Maulana Asshiddiq</strong> &middot; NRP 3125600030</p>
+
+    <section>
+      <label for="search">Cari kawasan</label>
+      <input id="search" type="search" placeholder="mis. Karawang, JIIPE, Batamindo" autocomplete="off">
+      <ul id="results"></ul>
+    </section>
+
+    <section>
+      <label for="radius">Radius zona buffer: <b id="radiusVal">5</b> km</label>
+      <input id="radius" type="range" min="1" max="50" value="5">
+      <p class="hint">Buffer ini dihitung langsung di browser untuk eksplorasi. Hasil buffer resmi dari QGIS bisa ditambahkan sebagai layer tambahan.</p>
+    </section>
+
+    <section>
+      <h2>Legenda</h2>
+      <div id="legend"></div>
+    </section>
+
+    <section>
+      <p id="stats" class="hint"></p>
+      <p id="notice" class="hint warn"></p>
+    </section>
+
+    <footer>
+      Sumber data: Matriks Informasi Profiling Kawasan Industri (diolah). Basemap &copy; OpenStreetMap, CARTO, Esri.
+      Posisi titik bersifat indikatif.
+    </footer>
+  </aside>
+
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
