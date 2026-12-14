@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>WebGIS Kawasan Industri Indonesia</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Peta interaktif sebaran dan aksesibilitas kawasan industri Indonesia — UAS SIG 3125600030">
+  <meta name="description" content="Peta digital interaktif sebaran dan aksesibilitas kawasan industri Indonesia dengan dashboard analitik, filter multikriteria, dan analisis rute ke Pelabuhan Tanjung Priok.">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -15,48 +15,82 @@
     <h1>Kawasan Industri Indonesia</h1>
     <p class="sub">UAS Workshop Sistem Informasi Geografis<br><strong>Firman Maulana Asshiddiq</strong> &middot; NRP 3125600030</p>
 
-    <section>
+    <section aria-labelledby="ringkasan-title">
+      <h2 id="ringkasan-title">Ringkasan data</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><b id="kpiKawasan">0</b><span>Kawasan tampil</span></div>
+        <div class="kpi"><b id="kpiLuas">0</b><span>Total luas (ha)</span></div>
+        <div class="kpi"><b id="kpiTenant">0</b><span>Total tenant</span></div>
+        <div class="kpi"><b id="kpiProvinsi">0</b><span>Provinsi</span></div>
+      </div>
+      <p id="insight" class="hint" aria-live="polite"></p>
+      <div id="provBars" class="prov-bars" aria-label="Jumlah kawasan per provinsi"></div>
+    </section>
+
+    <section aria-labelledby="filter-title">
+      <h2 id="filter-title">Pencarian &amp; filter</h2>
       <label for="search">Cari kawasan</label>
       <input id="search" type="search" placeholder="mis. Karawang, JIIPE, Batamindo" autocomplete="off">
-      <ul id="results"></ul>
-    </section>
+      <ul id="results" aria-live="polite"></ul>
 
-    <section>
-      <h2>Filter &amp; statistik</h2>
-      <label for="filterProv">Provinsi</label>
-      <select id="filterProv">
-        <option value="">Semua provinsi</option>
+      <label for="province">Provinsi</label>
+      <select id="province">
+        <option value="all">Semua provinsi</option>
       </select>
 
-      <label for="filterYear" class="mt">Beroperasi sejak tahun <b id="yearVal">1985</b></label>
-      <input id="filterYear" type="range" min="1985" max="2020" step="1" value="1985">
+      <label for="minYear">Beroperasi sejak tahun <b id="minYearVal">1985</b></label>
+      <input id="minYear" type="range" min="1985" max="2020" step="1" value="1985">
 
-      <button id="resetFilter" class="btn-ghost" type="button">Reset filter</button>
+      <label>Status koordinat</label>
+      <div id="statusFilters" class="chips"></div>
 
-      <p id="stats" class="stats-line"></p>
-      <div id="bars" aria-label="Jumlah kawasan per provinsi"></div>
+      <label for="minTenant">Minimum tenant: <b id="minTenantVal">0</b></label>
+      <input id="minTenant" type="range" min="0" max="2000" step="50" value="0">
+      <label class="check"><input id="scaleSymbols" type="checkbox"> Ukuran titik proporsional jumlah tenant</label>
+      <button id="resetFilter" class="btn ghost" type="button">Reset semua filter</button>
     </section>
 
-    <section>
+    <section aria-labelledby="buffer-title">
+      <h2 id="buffer-title">Zona buffer</h2>
       <label for="radius">Radius zona buffer: <b id="radiusVal">5</b> km</label>
       <input id="radius" type="range" min="1" max="50" value="5">
-      <p class="hint">Buffer dihitung langsung di browser untuk eksplorasi; hasil buffer resmi dari QGIS tersedia sebagai layer tambahan.</p>
+      <p class="hint">Buffer dihitung langsung di browser untuk kawasan yang sedang tampil. Hasil buffer resmi dari QGIS tetap tersedia sebagai layer terpisah.</p>
     </section>
 
-    <section>
-      <h2>Alat peta</h2>
-      <div class="btn-row">
-        <button id="measureBtn" class="btn" type="button">📏 Ukur jarak</button>
-        <button id="copyLink" class="btn" type="button">🔗 Salin tautan</button>
+    <section aria-labelledby="ranking-title">
+      <div class="section-head">
+        <h2 id="ranking-title">Peringkat kawasan</h2>
+        <div class="seg" role="group" aria-label="Pilih metrik peringkat">
+          <button type="button" class="active" data-metric="tenant">Tenant</button>
+          <button type="button" data-metric="area">Luas</button>
+        </div>
       </div>
+      <div id="ranking" class="rank-list"></div>
     </section>
 
-    <section>
-      <h2>Legenda</h2>
+    <section aria-labelledby="access-title">
+      <div class="section-head">
+        <h2 id="access-title">Aksesibilitas Tanjung Priok</h2>
+        <button id="showRoutes" class="btn mini" type="button">Semua rute</button>
+      </div>
+      <p class="hint">Klik kawasan untuk menyorot rute terpendek hasil analisis jaringan. Detour = jarak jalan &divide; jarak lurus.</p>
+      <div id="accessList" class="access-list"><p class="hint">Memuat hasil analisis jaringan&hellip;</p></div>
+    </section>
+
+    <section aria-labelledby="legend-title">
+      <h2 id="legend-title">Legenda</h2>
       <div id="legend"></div>
     </section>
 
+    <section class="actions">
+      <button id="measureBtn" class="btn" type="button">Ukur jarak di peta</button>
+      <button id="exportCsv" class="btn" type="button">Unduh CSV hasil filter</button>
+      <button id="shareView" class="btn ghost" type="button">Bagikan tampilan</button>
+      <p id="toast" class="toast" role="status" aria-live="polite"></p>
+    </section>
+
     <section>
+      <p id="stats" class="hint"></p>
       <p id="notice" class="hint warn"></p>
     </section>
 
