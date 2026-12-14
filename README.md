@@ -10,7 +10,8 @@ Politeknik Elektronika Negeri Surabaya.
 
 ## Fitur
 
-- 3 pilihan peta dasar: OpenStreetMap, CARTO (terang), dan citra satelit Esri.
+- 4 pilihan peta dasar: OpenStreetMap, CARTO terang, CARTO gelap, dan citra
+  satelit Esri.
 - Layer yang dapat di-toggle: Kawasan Industri (30 titik), Zona Buffer, Batas
   Provinsi (34 provinsi), Rute/Jalan hasil analisis, Buffer 10 km (dissolved),
   dan Digitasi KIIC (batas kawasan, akses jalan, gerbang).
@@ -18,9 +19,17 @@ Politeknik Elektronika Negeri Surabaya.
   *spatial join* (luas lahan, tahun beroperasi, jumlah tenant, pengelola,
   provinsi, status koordinat).
 - Pencarian nama kawasan dengan animasi `flyTo` ke lokasi.
+- **Filter dinamis** per provinsi dan tahun mulai beroperasi; peta, buffer, dan
+  statistik ikut menyesuaikan secara langsung.
+- **Dashboard statistik**: jumlah kawasan, total luas (ha), total tenant, dan
+  peringkat provinsi (bar chart) yang dihitung ulang sesuai filter.
+- **Alat ukur jarak** interaktif (klik titik-titik di peta, total jarak dalam
+  meter/kilometer).
+- **Permalink**: posisi dan zoom tersimpan di URL (`#p=lat,lng,zoom`) sehingga
+  tampilan dapat dibagikan; tersedia tombol *Salin tautan*.
 - Slider radius zona buffer (1–50 km) yang dihitung langsung di browser.
-- Legenda dinamis, skala metrik, kontrol zoom/pan, dan desain responsif
-  (panel geser pada layar mobile).
+- Legenda dinamis, skala metrik, kontrol zoom/pan, tombol layar penuh, dan
+  desain responsif (panel geser pada layar mobile).
 
 ## Struktur
 

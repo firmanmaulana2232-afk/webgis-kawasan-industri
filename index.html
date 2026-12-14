@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <title>WebGIS Kawasan Industri Indonesia</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Peta interaktif sebaran dan aksesibilitas kawasan industri Indonesia — UAS SIG 3125600030">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -21,9 +22,33 @@
     </section>
 
     <section>
+      <h2>Filter &amp; statistik</h2>
+      <label for="filterProv">Provinsi</label>
+      <select id="filterProv">
+        <option value="">Semua provinsi</option>
+      </select>
+
+      <label for="filterYear" class="mt">Beroperasi sejak tahun <b id="yearVal">1985</b></label>
+      <input id="filterYear" type="range" min="1985" max="2020" step="1" value="1985">
+
+      <button id="resetFilter" class="btn-ghost" type="button">Reset filter</button>
+
+      <p id="stats" class="stats-line"></p>
+      <div id="bars" aria-label="Jumlah kawasan per provinsi"></div>
+    </section>
+
+    <section>
       <label for="radius">Radius zona buffer: <b id="radiusVal">5</b> km</label>
       <input id="radius" type="range" min="1" max="50" value="5">
-      <p class="hint">Buffer ini dihitung langsung di browser untuk eksplorasi. Hasil buffer resmi dari QGIS bisa ditambahkan sebagai layer tambahan.</p>
+      <p class="hint">Buffer dihitung langsung di browser untuk eksplorasi; hasil buffer resmi dari QGIS tersedia sebagai layer tambahan.</p>
+    </section>
+
+    <section>
+      <h2>Alat peta</h2>
+      <div class="btn-row">
+        <button id="measureBtn" class="btn" type="button">📏 Ukur jarak</button>
+        <button id="copyLink" class="btn" type="button">🔗 Salin tautan</button>
+      </div>
     </section>
 
     <section>
@@ -32,7 +57,6 @@
     </section>
 
     <section>
-      <p id="stats" class="hint"></p>
       <p id="notice" class="hint warn"></p>
     </section>
 
@@ -43,6 +67,11 @@
   </aside>
 
   <div id="map"></div>
+
+  <div id="measureInfo" class="measure-info" hidden>
+    <b id="measureVal">0 m</b>
+    <span>Klik titik-titik di peta. Tekan tombol lagi atau <kbd>Esc</kbd> untuk menghapus.</span>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/app.js"></script>
